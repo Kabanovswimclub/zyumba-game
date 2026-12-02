@@ -24,3 +24,9 @@
 .mouth-gums{z-index:1}.mouth-teeth{z-index:3}.mouth-cheeks{z-index:6}.plaque{z-index:4}.mouth-teeth.upper,.plaque.upper{transform:translateY(var(--close)) scale(.84,.88)}.mouth-teeth.lower,.plaque.lower{transform:translateY(calc(-1 * var(--close))) scale(.84,.88)}#brush .brush-view{position:absolute;max-width:none;pointer-events:none;overflow:hidden}#target{z-index:7;width:7%;height:7%}.hint,.far-reminder,#surface-card{z-index:10}.screen{z-index:20}#stage:not([data-screen=brushing]) .mouth-gums,#stage:not([data-screen=brushing]) .mouth-cheeks{visibility:hidden}
 
 #target{display:none}.mouth-cheeks{transform:none;clip-path:none}
+/* Expand the whole game, including exit and pause, rather than only its artwork. */
+body.expanded-game{overflow:hidden;padding:0}
+body.expanded-game main,body[data-view=game] main:fullscreen,body[data-view=game] main:-webkit-full-screen{position:fixed;inset:0;z-index:100;max-width:none;width:100%;height:100vh;height:100dvh;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;background:#f6efdf;overflow:auto}
+body.expanded-game main>header,main:fullscreen>header{flex:none;padding:3px 0}
+body.expanded-game #stage,main:fullscreen #stage{flex:1;min-height:150px;aspect-ratio:auto}
+body.expanded-game #controls,main:fullscreen #controls{flex:none;padding:4px 0}

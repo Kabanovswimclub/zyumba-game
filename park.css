@@ -77,3 +77,5 @@ body[data-view=park] main>header,body[data-view=park] #stage,body[data-view=park
 .grew .friend-stars{color:#b37629}
 @keyframes outfit-reveal{0%,40%{opacity:1}65%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.fed .outfit-before{display:none;animation:none}}
+.winter-building{position:absolute;width:44%;height:44%;right:-21%;bottom:3%;pointer-events:none;filter:drop-shadow(0 2px 1px #6b798233);z-index:3}.winter-building svg{width:100%;height:100%}
+@media(orientation:portrait){.winter-building{right:-17%;width:40%;height:40%}}

@@ -35,7 +35,6 @@ function configureTiming(){hold=quick.checked?4000:brushingSeconds*1000/zones.le
 quick.addEventListener('change',configureTiming);
 configureTiming();
 sound.addEventListener('click',()=>{song.muted=!song.muted;sound.textContent=song.muted?'♫ Звук выключен':'♫ Звук включён';sound.setAttribute('aria-pressed',String(song.muted));muteVoice();music()});
-document.querySelector('#full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;last=0;play.textContent='▶ Продолжить';song.pause();pauseVoice()}});
 for(const img of requiredArt){const ready=()=>{loaded++;play.disabled=loaded<requiredArt.length;startButton.disabled=loaded<requiredArt.length;startButton.textContent=loaded<requiredArt.length?'Загружаем…':'▶ Старт';if(img.classList.contains('mouth-teeth'))setTimeout(()=>{try{preparePlaque()}catch(error){console.warn('Plaque effect unavailable',error);plaqueMasks=null}},0)};if(img.complete&&img.naturalWidth)ready();else img.addEventListener('load',ready,{once:true});img.addEventListener('error',()=>{document.querySelector('#error').hidden=false;play.disabled=true;startButton.disabled=true})}play.disabled=loaded<requiredArt.length;startButton.disabled=loaded<requiredArt.length;requestAnimationFrame(frame);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
