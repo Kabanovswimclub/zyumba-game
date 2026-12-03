@@ -79,3 +79,6 @@ body[data-view=park] main>header,body[data-view=park] #stage,body[data-view=park
 @media(prefers-reduced-motion:reduce){.fed .outfit-before{display:none;animation:none}}
 .winter-building{position:absolute;width:44%;height:44%;right:-21%;bottom:3%;pointer-events:none;filter:drop-shadow(0 2px 1px #6b798233);z-index:3}.winter-building svg{width:100%;height:100%}
 @media(orientation:portrait){.winter-building{right:-17%;width:40%;height:40%}}
+.winter-building{width:55%;height:55%;right:-24%;bottom:7%;background:#deedf066;border-radius:30%;padding:3px}
+.building-caption{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font-size:10px;line-height:1.15;font-weight:800;white-space:normal;width:115px;background:#fff5e7;padding:3px 5px;border-radius:9px;color:#40656b}
+@media(orientation:portrait){.winter-building{width:54%;height:54%;right:-23%;bottom:5%}.building-caption{font-size:9px;width:100px;bottom:-15px}}

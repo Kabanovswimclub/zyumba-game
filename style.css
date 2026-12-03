@@ -26,7 +26,22 @@
 #target{display:none}.mouth-cheeks{transform:none;clip-path:none}
 /* Expand the whole game, including exit and pause, rather than only its artwork. */
 body.expanded-game{overflow:hidden;padding:0}
-body.expanded-game main,body[data-view=game] main:fullscreen,body[data-view=game] main:-webkit-full-screen{position:fixed;inset:0;z-index:100;max-width:none;width:100%;height:100vh;height:100dvh;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;background:#f6efdf;overflow:auto}
-body.expanded-game main>header,main:fullscreen>header{flex:none;padding:3px 0}
-body.expanded-game #stage,main:fullscreen #stage{flex:1;min-height:150px;aspect-ratio:auto}
-body.expanded-game #controls,main:fullscreen #controls{flex:none;padding:4px 0}
+body.expanded-game main,body.game-expanded main,body.game-expanded main{position:fixed;inset:0;z-index:100;max-width:none;width:100%;height:100vh;height:100dvh;margin:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;background:#f6efdf;overflow:auto}
+body.expanded-game main>header,body.game-expanded main>header{flex:none;padding:3px 0}
+body.expanded-game #stage,body.game-expanded #stage{flex:1;min-height:150px;aspect-ratio:auto}
+body.expanded-game #controls,body.game-expanded #controls{flex:none;padding:4px 0}
+/* iPhone expanded mode must retain the landscape sidebar, not stack every control. */
+@media(orientation:landscape) and (max-height:650px){
+ body[data-view=game] main,body.expanded-game main,body.game-expanded main,body.game-expanded main{display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:32px minmax(0,1fr);gap:5px 8px;overflow:hidden}
+ body[data-view=game] main>header{grid-column:1/-1;min-width:0;padding:0}
+ body[data-view=game] #stage,body.expanded-game #stage,body.game-expanded #stage{grid-column:1;grid-row:2;min-height:0;height:100%;width:100%;flex:none}
+ body[data-view=game] #controls{grid-column:2;grid-row:2;overflow-y:auto;min-height:0;padding:0}
+ body[data-view=game] #controls footer,body[data-view=game] #controls footer>div{display:flex;flex-direction:column;gap:5px;padding:0;align-items:stretch}
+ body[data-view=game] #controls button{width:100%;min-height:40px;padding:6px;font-size:12px}
+ body[data-view=game] #controls label{font-size:11px;min-height:30px;white-space:normal}
+ body[data-view=game] .caption,body[data-view=game] #note{display:none}
+ body[data-view=game] header button{font-size:12px;padding:4px 8px;min-height:30px}
+ .far-reminder{font-size:11px;max-width:43%;padding:4px 7px;top:3%}
+ .hint{font-size:13px;padding:5px 9px;gap:7px}
+ #surface-card{width:18%;padding:4px}#surface-card svg{max-height:58px}
+}
