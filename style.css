@@ -74,3 +74,37 @@ body.expanded-game #controls,body.game-expanded #controls{flex:none;padding:4px 
  body[data-view=game].game-expanded #controls .caption,
  body[data-view=game].game-expanded #note{display:none}
 }
+/* All mouth artwork shares one 1672x941 coordinate space, contained without stretching. */
+#stage{background:radial-gradient(ellipse,#fba996 50%,#e88c84 100%)}
+#mouth-viewport{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:center;isolation:isolate;overflow:hidden;border-radius:12% / 22%;background:#f7a295}
+#mouth-viewport .land{opacity:var(--opening,1)}
+#mouth-viewport .mouth,#mouth-viewport .plaque{width:1672px;height:941px;object-fit:fill}
+#mouth-viewport .mouth-cheeks{z-index:6}
+.immersive-tools{display:none}
+body[data-view=game].immersive-cleaning main{display:block!important;padding:0!important;overflow:hidden}
+body[data-view=game].immersive-cleaning main>header{display:none!important}
+body[data-view=game].immersive-cleaning #stage{position:absolute;inset:0;width:100%;height:100%;border-radius:0;min-height:0}
+body.immersive-cleaning .hint,body.immersive-cleaning #surface-card,body.immersive-cleaning .far-reminder{display:none!important}
+body.immersive-cleaning .immersive-tools{display:flex;position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:60;gap:6px}
+.immersive-tools button{min-width:44px;min-height:44px;padding:5px;font-size:24px;background:#fff4e4df;border-radius:50%}
+body[data-view=game].immersive-cleaning #controls{display:none!important}
+body[data-view=game].immersive-cleaning.cleaning-settings #controls{display:flex!important;position:absolute;z-index:55;right:max(8px,env(safe-area-inset-right));top:max(60px,calc(env(safe-area-inset-top) + 56px));bottom:8px;width:min(300px,85vw);padding:12px;overflow:auto;background:#fff4e9;box-shadow:0 4px 24px #704e5555;border-radius:18px;flex-direction:column;gap:8px}
+body.immersive-cleaning #controls footer,body.immersive-cleaning #controls footer>div{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+body.immersive-cleaning #controls button{width:100%!important;min-height:44px!important}
+body.immersive-cleaning .panel-clock{display:block!important;margin:0;font-weight:800}
+#mouth-viewport #brush{clip-path:none}
+
+#mouth-viewport .mouth-gums.upper{transform:translateY(var(--close)) scale(.84,.88)}
+#mouth-viewport .mouth-gums.lower{transform:translateY(calc(-1 * var(--close))) scale(.84,.88)}
+
+#mouth-viewport .mouth-gums.upper{transform:translateY(var(--close))}
+#mouth-viewport .mouth-gums.lower{transform:translateY(calc(-1 * var(--close)))}
+#mouth-viewport .mouth-cheeks{mask-image:linear-gradient(to right,#000 0%,#000 8%,transparent 19%,transparent 81%,#000 92%,#000 100%)}
+
+#mouth-viewport .mouth-gums{mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+#mouth-viewport .mouth-cheeks{mask-image:none}
+/* The rear gum fill follows the jaws with feathered edges; the painted outer frame is static. */
+#mouth-viewport .mouth-gums{visibility:hidden}
+#mouth-viewport::before,#mouth-viewport::after{content:'';position:absolute;left:0;right:0;height:calc(15% + var(--close));z-index:2;pointer-events:none}
+#mouth-viewport::before{top:0;background:linear-gradient(#f5a397 15%,#f6a396 65%,transparent)}
+#mouth-viewport::after{bottom:0;background:linear-gradient(0deg,#f5a397 15%,#f6a396 65%,transparent)}
