@@ -94,22 +94,21 @@ body.immersive-cleaning #controls button{width:100%!important;min-height:44px!im
 body.immersive-cleaning .panel-clock{display:block!important;margin:0;font-weight:800}
 #mouth-viewport #brush{clip-path:none}
 
-#mouth-viewport .mouth-gums.upper{transform:translateY(var(--close)) scale(.84,.88)}
-#mouth-viewport .mouth-gums.lower{transform:translateY(calc(-1 * var(--close))) scale(.84,.88)}
-
-#mouth-viewport .mouth-gums.upper{transform:translateY(var(--close))}
-#mouth-viewport .mouth-gums.lower{transform:translateY(calc(-1 * var(--close)))}
-#mouth-viewport .mouth-cheeks{mask-image:linear-gradient(to right,#000 0%,#000 8%,transparent 19%,transparent 81%,#000 92%,#000 100%)}
-
-#mouth-viewport .mouth-gums{mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+/* Both jaws retain the same original pixels throughout; clipping belongs to the seam, movement to each whole jaw. */
+.jaw-window{position:absolute;inset:0;z-index:3;pointer-events:none}
+.jaw-window-upper{clip-path:inset(0 0 50% 0)}
+.jaw-window-lower{clip-path:inset(50% 0 0 0)}
+.jaw-layer{position:absolute;inset:0;transform-origin:center}
+.jaw-layer-upper{clip-path:inset(0 0 50% 0);transform:translateY(var(--close)) scale(.84,.88)}
+.jaw-layer-lower{clip-path:inset(50% 0 0 0);transform:translateY(calc(-1 * var(--close))) scale(.84,.88)}
+#mouth-viewport .jaw-layer .mouth,#mouth-viewport .jaw-layer .plaque{transform:none;clip-path:none;opacity:1}
+#mouth-viewport .jaw-layer .mouth-gums{visibility:visible;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
 #mouth-viewport .mouth-cheeks{mask-image:none}
-/* The rear gum fill follows the jaws with feathered edges; the painted outer frame is static. */
-#mouth-viewport .mouth-gums{visibility:hidden}
-#mouth-viewport::before,#mouth-viewport::after{content:'';position:absolute;left:0;right:0;height:calc(15% + var(--close));z-index:2;pointer-events:none}
+#mouth-viewport::before,#mouth-viewport::after{content:'';position:absolute;left:0;right:0;height:calc(15% + var(--close));z-index:1;pointer-events:none}
 #mouth-viewport::before{top:0;background:linear-gradient(#f5a397 15%,#f6a396 65%,transparent)}
 #mouth-viewport::after{bottom:0;background:linear-gradient(0deg,#f5a397 15%,#f6a396 65%,transparent)}
-
-/* Closing uses two attached, non-intersecting 2D rows instead of overlapping source arches. */
-#closed-jaws{position:absolute;inset:0;width:1672px;height:941px;z-index:4;opacity:var(--jaw-blend,0);pointer-events:none}
-#mouth-viewport .mouth-teeth,#mouth-viewport .plaque{opacity:calc(1 - var(--jaw-blend,0))}
-#stage:not([data-screen=brushing]) #closed-jaws{visibility:hidden}
+#stage:not([data-screen=brushing]) .jaw-window{visibility:hidden}
+/* Occlusion follows the painted tooth edges rather than slicing the lower row on a straight seam. */
+.jaw-window-upper{clip-path:none;z-index:4}
+.jaw-window-lower{clip-path:none;z-index:3}
+#mouth-viewport .jaw-layer .mouth-gums{mask-image:linear-gradient(to right,transparent,#000 25%,#000 75%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}

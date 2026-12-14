@@ -31,10 +31,17 @@ with sync_playwright() as p:
     page.screenshot(path=str(out/f"{engine}-{w}-{frame}.png"))
     if frame=="closed":
      assert float(page.locator("#brush").evaluate("e=>getComputedStyle(e).opacity"))==0
-     assert float(page.locator(".mouth-teeth.upper").evaluate("e=>getComputedStyle(e).opacity"))==0
+     assert page.locator("#closed-jaws").count()==0
+     assert float(page.locator(".jaw-layer-upper .mouth-teeth").evaluate("e=>getComputedStyle(e).opacity"))==1
      assert float(page.locator("#mouth-viewport .land").evaluate("e=>getComputedStyle(e).opacity"))==0
-     assert page.locator("#closed-upper").get_attribute("transform")=="translate(0 390)"
-     assert page.locator("#closed-lower").get_attribute("transform")=="translate(0 477)"
+   # Seven frames of the same uninterrupted 3-second closing movement.
+   for step in range(7):
+    ms=4*hold+3*3000+8*650+step*500
+    page.evaluate("ms=>{elapsed=ms;pose(ms)}",ms);page.wait_for_timeout(40)
+    page.screenshot(path=str(out/f"{engine}-{w}-motion-{step}.png"))
+    assert page.locator(".mouth-teeth").count()==2
+    assert all("teeth.webp" in src for src in page.locator(".mouth-teeth").evaluate_all("els=>els.map(e=>e.src)"))
+    assert page.locator("#closed-jaws").count()==0
    page.locator("#immersive-settings").click();assert page.locator("#controls").is_visible()
    page.keyboard.press("Escape");assert not page.locator("#controls").is_visible()
    page.set_viewport_size({"width":h,"height":w});page.wait_for_timeout(100)
