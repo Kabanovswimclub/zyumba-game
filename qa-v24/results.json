@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "chromium",
+    "size": [
+      844,
+      390
+    ],
+    "errors": [],
+    "passed": true
+  },
+  {
+    "engine": "chromium",
+    "size": [
+      896,
+      414
+    ],
+    "errors": [],
+    "passed": true
+  },
+  {
+    "engine": "webkit",
+    "size": [
+      844,
+      390
+    ],
+    "errors": [
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')"
+    ],
+    "passed": true
+  },
+  {
+    "engine": "webkit",
+    "size": [
+      896,
+      414
+    ],
+    "errors": [
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')",
+      "undefined is not a constructor (evaluating 'new (window.AudioContext||window.webkitAudioContext)()')"
+    ],
+    "passed": true
+  }
+]
