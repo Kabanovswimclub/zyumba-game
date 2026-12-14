@@ -29,6 +29,12 @@ with sync_playwright() as p:
     page.evaluate("ms=>{elapsed=ms;pose(ms)}",ms)
     page.wait_for_timeout(60)
     page.screenshot(path=str(out/f"{engine}-{w}-{frame}.png"))
+    if frame=="closed":
+     assert float(page.locator("#brush").evaluate("e=>getComputedStyle(e).opacity"))==0
+     assert float(page.locator(".mouth-teeth.upper").evaluate("e=>getComputedStyle(e).opacity"))==0
+     assert float(page.locator("#mouth-viewport .land").evaluate("e=>getComputedStyle(e).opacity"))==0
+     assert page.locator("#closed-upper").get_attribute("transform")=="translate(0 390)"
+     assert page.locator("#closed-lower").get_attribute("transform")=="translate(0 477)"
    page.locator("#immersive-settings").click();assert page.locator("#controls").is_visible()
    page.keyboard.press("Escape");assert not page.locator("#controls").is_visible()
    page.set_viewport_size({"width":h,"height":w});page.wait_for_timeout(100)

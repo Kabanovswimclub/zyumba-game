@@ -108,3 +108,8 @@ body.immersive-cleaning .panel-clock{display:block!important;margin:0;font-weigh
 #mouth-viewport::before,#mouth-viewport::after{content:'';position:absolute;left:0;right:0;height:calc(15% + var(--close));z-index:2;pointer-events:none}
 #mouth-viewport::before{top:0;background:linear-gradient(#f5a397 15%,#f6a396 65%,transparent)}
 #mouth-viewport::after{bottom:0;background:linear-gradient(0deg,#f5a397 15%,#f6a396 65%,transparent)}
+
+/* Closing uses two attached, non-intersecting 2D rows instead of overlapping source arches. */
+#closed-jaws{position:absolute;inset:0;width:1672px;height:941px;z-index:4;opacity:var(--jaw-blend,0);pointer-events:none}
+#mouth-viewport .mouth-teeth,#mouth-viewport .plaque{opacity:calc(1 - var(--jaw-blend,0))}
+#stage:not([data-screen=brushing]) #closed-jaws{visibility:hidden}
